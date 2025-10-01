@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<!-- saved from url=(0093)file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Purugula Sai Srija · Portfolio</title>
+  <meta name="description" content="Portfolio of Purugula Sai Srija — Front‑End / Web Development">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./Purugula Sai Srija · Portfolio_files/css2" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0e14;          /* deep slate */
+      --panel:#111521;       /* card bg */
+      --muted:#8a93a6;       /* muted text */
+      --text:#e6ebff;        /* main text */
+      --brand:#7c9cff;       /* accent */
+      --brand-2:#19e6ad;     /* secondary accent */
+      --ring: rgba(124,156,255,.35);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text); background:radial-gradient(1200px 600px at 20% -10%, rgba(124,156,255,.15), transparent 40%),
+                         radial-gradient(1000px 600px at 120% 20%, rgba(25,230,173,.12), transparent 40%), var(--bg);
+    }
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter:saturate(150%) blur(8px);
+      background:linear-gradient(to bottom, rgba(11,14,20,.85), rgba(11,14,20,.55));
+      border-bottom:1px solid rgba(124,156,255,.12);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:12px; max-width:1100px; margin:0 auto; padding:14px 20px}
+    .logo{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+    .logo .dot{width:12px; height:12px; border-radius:50%; background:linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow:0 0 0 6px rgba(124,156,255,.15)}
+    nav a{color:var(--text); text-decoration:none; opacity:.85; padding:8px 12px; border-radius:10px}
+    nav a:hover{background:rgba(124,156,255,.12); opacity:1}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px; border:1px solid rgba(124,156,255,.25); text-decoration:none; color:var(--text); box-shadow:var(--shadow)}
+    .btn:hover{border-color:rgba(124,156,255,.5)}
+    .menu{display:none}
+
+    /* Hero */
+    .container{max-width:1100px; margin:0 auto; padding:28px 20px}
+    .hero{display:grid; grid-template-columns:1.2fr .8fr; gap:28px; align-items:center; padding:38px 0}
+    .badge{display:inline-flex; gap:8px; align-items:center; border:1px solid rgba(124,156,255,.25); border-radius:999px; padding:6px 12px; color:var(--muted); margin-bottom:12px}
+    .badge svg{opacity:.9}
+    h1{font-size:clamp(28px, 5vw, 44px); line-height:1.1; margin:8px 0 14px}
+    .lead{color:var(--muted); font-size:clamp(14px, 2.2vw, 18px)}
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:20px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.0)); border:1px solid rgba(124,156,255,.15); border-radius:var(--radius); box-shadow:var(--shadow)}
+    .panel{padding:18px}
+
+    .profile{display:grid; place-items:center; padding:24px}
+    .avatar{width:160px; height:160px; border-radius:26px; background:linear-gradient(135deg, rgba(124,156,255,.15), rgba(25,230,173,.15)); border:1px dashed rgba(124,156,255,.35); display:grid; place-items:center; color:var(--muted)}
+
+    /* Sections */
+    section{padding:20px 0}
+    .section-title{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px; margin:10px 0 16px}
+    .grid{display:grid; gap:16px}
+    .grid.cols-3{grid-template-columns:repeat(3, 1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2, 1fr)}
+
+    .kvs{display:grid; gap:10px}
+    .kvs .item{display:flex; align-items:flex-start; gap:10px; padding:12px; border-radius:14px; border:1px solid rgba(124,156,255,.12)}
+    .muted{color:var(--muted)}
+    .tag{font-size:12px; padding:6px 10px; border-radius:999px; background:rgba(124,156,255,.12); border:1px solid rgba(124,156,255,.18); display:inline-block; margin:4px 6px 0 0}
+
+    /* Cards */
+    .proj-card{display:grid; gap:10px; padding:16px; border-radius:16px; border:1px solid rgba(124,156,255,.15)}
+    .proj-card h3{margin:0}
+    .proj-meta{font-size:13px; color:var(--muted)}
+    .proj-tags{margin-top:6px}
+
+    /* Footer */
+    footer{padding:30px 0 40px; color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .grid.cols-3{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      nav{display:none}
+      .menu{display:inline-flex}
+      .grid.cols-3, .grid.cols-2{grid-template-columns:1fr}
+    }
+
+    /* Focus ring */
+    :focus-visible{outline:2px solid var(--ring); outline-offset:3px; border-radius:10px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo"><span class="dot"></span> Purugula Sai Srija</div>
+      <nav aria-label="Primary">
+        <a href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#about">About</a>
+        <a href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#skills">Skills</a>
+        <a href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#education">Education</a>
+        <a href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#projects">Projects</a>
+        <a href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#certs">Certifications</a>
+        <a href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#achievements">Achievements</a>
+        <a href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#hobbies">Hobbies</a>
+        <a href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#contact">Contact</a>
+      </nav>
+      <button class="menu btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav">☰ Menu</button>
+    </div>
+    <div id="mobileNav" hidden="" class="container">
+      <div class="kvs card panel" role="menu" aria-label="Mobile Navigation">
+        <a href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#about">About</a>
+        <a href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#skills">Skills</a>
+        <a href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#education">Education</a>
+        <a href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#projects">Projects</a>
+        <a href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#certs">Certifications</a>
+        <a href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#achievements">Achievements</a>
+        <a href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#hobbies">Hobbies</a>
+        <a href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container hero">
+      <div>
+        <span class="badge"> 
+          <!-- sparkle icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2L12 2z" stroke="currentColor"></path></svg>
+          Front‑End · Web Development
+        </span>
+        <h1>Hi, I’m <span style="color:var(--brand)">Srija</span> — building clean, user‑friendly web experiences.</h1>
+        <p class="lead">CSE undergrad (AVN Institute of Engineering &amp; Technology, CGPA 8.5) with hands‑on projects in React, JavaScript, and Python. I love turning ideas into fast, responsive UI.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://github.com/srija2526" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/purugula-sai-srija-b6886b2a7" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://leetcode.com/u/psaisrija/" target="_blank" rel="noopener">LeetCode ↗</a>
+          <a class="btn" href="https://www.hackerrank.com/profile/srijasaisrija908" target="_blank" rel="noopener">HackerRank ↗</a>
+          <a class="btn" href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#contact">Contact</a>
+        </div>
+      </div>
+      <div class="profile card">
+        <div class="avatar">
+          <div style="text-align:center; padding:14px">
+            <div style="font-weight:700">Your Photo</div>
+            <div class="muted" style="font-size:12px">Replace this box with an image</div>
+          </div>
+        </div>
+        <div class="panel" style="text-align:center">
+          <div class="muted">Hyderabad • English • Hindi • Telugu</div>
+          <div style="margin-top:10px"><a class="btn" href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#resume">Download Résumé</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="about" class="container">
+      <div class="section-title">About</div>
+      <div class="card panel">
+        Passionate front‑end developer with a strong foundation in HTML, CSS, JavaScript and basics of React. Experienced with Python, Java, C, MySQL and tools like Git/GitHub, VS Code, Power BI. I enjoy building small, practical projects to learn fast and ship faster.
+      </div>
+    </div>
+
+    <div id="skills" class="container">
+      <div class="section-title">Skills</div>
+      <div class="grid cols-3">
+        <div class="card panel">
+          <h3>Programming</h3>
+          <div class="proj-tags">
+            <span class="tag">Python</span>
+            <span class="tag">C</span>
+            <span class="tag">Java</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript (Basics)</span>
+            <span class="tag">ReactJS (Basics)</span>
+            <span class="tag">Go (Basics)</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </div>
+        <div class="card panel">
+          <h3>Tools</h3>
+          <div class="proj-tags">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">Dev++</span>
+            <span class="tag">Hadoop (Learning)</span>
+          </div>
+        </div>
+        <div class="card panel">
+          <h3>Cloud &amp; DevOps</h3>
+          <div class="proj-tags">
+            <span class="tag">AWS (Basics)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="education" class="container">
+      <div class="section-title">Education</div>
+      <div class="grid cols-3">
+        <div class="proj-card">
+          <h3>AVN Institute of Engineering &amp; Technology</h3>
+          <div class="proj-meta">B.Tech CSE • Pursuing • Ibrahimpatnam</div>
+          <div class="muted">Current CGPA: 8.5</div>
+        </div>
+        <div class="proj-card">
+          <h3>Sri Gayatri College</h3>
+          <div class="proj-meta">Intermediate (MPC) • 2020–2022 • RK Puram</div>
+          <div class="muted">Percentage: 96%</div>
+        </div>
+        <div class="proj-card">
+          <h3>V.D. Prasad Rao Memorial High School</h3>
+          <div class="proj-meta">SSC • 2019–2020 • Alkapuri</div>
+          <div class="muted">Percentage: 100%</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="projects" class="container">
+      <div class="section-title">Projects</div>
+      <div class="grid cols-2">
+        <article class="proj-card">
+          <h3>Task Scheduler (React)</h3>
+          <p class="muted">Saves tasks with low / medium / high priority. Built with React basics.</p>
+          <div class="proj-tags">
+            <span class="tag">React</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </article>
+        <article class="proj-card">
+          <h3>Online Voting System</h3>
+          <p class="muted">Simple, user‑friendly voting for institute‑level elections.</p>
+          <div class="proj-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </article>
+        <article class="proj-card">
+          <h3>A* Algorithm — Campus Pathfinding</h3>
+          <p class="muted">Navigation between AVNVIET blocks using A* for efficient routes.</p>
+          <div class="proj-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Flask</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </article>
+        <article class="proj-card">
+          <h3>Random Joke Generator</h3>
+          <p class="muted">Generates random jokes from a local store or public APIs.</p>
+          <div class="proj-tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">APIs</span>
+          </div>
+        </article>
+        <article class="proj-card">
+          <h3>Stone, Paper, Scissors</h3>
+          <p class="muted">Mini web game to practice HTML/CSS/JS.</p>
+          <div class="proj-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div id="certs" class="container">
+      <div class="section-title">Certifications</div>
+      <div class="grid cols-3">
+        <div class="proj-card">
+          <h3>Power BI</h3>
+          <div class="proj-meta">Office Master</div>
+        </div>
+        <div class="proj-card">
+          <h3>Python Basic</h3>
+          <div class="proj-meta">HackerRank</div>
+        </div>
+        <div class="proj-card">
+          <h3>Flutter UI</h3>
+          <div class="proj-meta">TECHNORIDERZZ</div>
+        </div>
+        <div class="proj-card">
+          <h3>AI Tools</h3>
+          <div class="proj-meta">Be10x</div>
+        </div>
+        <div class="proj-card">
+          <h3>Java Basic</h3>
+          <div class="proj-meta">HackerRank</div>
+        </div>
+        <div class="proj-card">
+          <h3>HTML Training</h3>
+          <div class="proj-meta">LinkedIn</div>
+        </div>
+        <div class="proj-card">
+          <h3>Learning Hadoop</h3>
+          <div class="proj-meta">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="achievements" class="container">
+      <div class="section-title">Achievements</div>
+      <div class="grid cols-2">
+        <div class="card panel">
+          <ul>
+            <li>Medals in sports: Kho‑Kho &amp; Shuttle.</li>
+            <li>Started service team <strong>“Awaroke”</strong> to mentor 9th–10th grade students on careers &amp; streams.</li>
+            <li>Technical quiz – Synergy Summit (certificate).</li>
+            <li>Osmania University: 5‑day campus recruitment training (Quantitative Aptitude).</li>
+            <li>State Level Science Talent Search — Participation.</li>
+            <li>Participated in Hackattack 2025 (Sreyas College).</li>
+          </ul>
+        </div>
+        <div class="card panel">
+          <div class="kvs">
+            <div class="item"><strong>DOB:</strong>&nbsp;<span class="muted">25‑05‑2004</span></div>
+            <div class="item"><strong>Location:</strong>&nbsp;<span class="muted">Hyderabad, India</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="hobbies" class="container">
+      <div class="section-title">Hobbies</div>
+      <div class="card panel">
+        <div class="proj-tags">
+          <span class="tag">Dancing</span>
+          <span class="tag">Photography</span>
+          <span class="tag">Listening to TEDx Talks</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="contact" class="container">
+      <div class="section-title">Contact</div>
+      <div class="grid cols-2">
+        <div class="card panel">
+          <div class="kvs">
+            <div class="item"><strong>Email:</strong>&nbsp;<a href="mailto:srijasaisrija908@gmail.com">srijasaisrija908@gmail.com</a></div>
+            <div class="item"><strong>Phone:</strong>&nbsp;<a href="tel:+919032990449">+91 90329 90449</a></div>
+            <div class="item"><strong>GitHub:</strong>&nbsp;<a href="https://github.com/srija2526" target="_blank" rel="noopener">github.com/srija2526</a></div>
+            <div class="item"><strong>LinkedIn:</strong>&nbsp;<a href="https://www.linkedin.com/in/purugula-sai-srija-b6886b2a7" target="_blank" rel="noopener">linkedin.com/in/purugula-sai-srija-b6886b2a7</a></div>
+            <div class="item"><strong>LeetCode:</strong>&nbsp;<a href="https://leetcode.com/u/psaisrija/" target="_blank" rel="noopener">leetcode.com/u/psaisrija/</a></div>
+            <div class="item"><strong>HackerRank:</strong>&nbsp;<a href="https://www.hackerrank.com/profile/srijasaisrija908" target="_blank" rel="noopener">hackerrank.com/profile/srijasaisrija908</a></div>
+          </div>
+        </div>
+        <form class="card panel" onsubmit="event.preventDefault(); alert(&#39;Thanks! I\&#39;ll get back to you soon.&#39;);">
+          <label for="name">Name</label>
+          <input id="name" required="" placeholder="Your name" style="margin:6px 0 12px; padding:10px 12px; width:100%; border-radius:12px; border:1px solid rgba(124,156,255,.25); background:#0f1422; color:var(--text)">
+          <label for="email">Email</label>
+          <input id="email" type="email" required="" placeholder="your@email.com" style="margin:6px 0 12px; padding:10px 12px; width:100%; border-radius:12px; border:1px solid rgba(124,156,255,.25); background:#0f1422; color:var(--text)">
+          <label for="msg">Message</label>
+          <textarea id="msg" rows="4" required="" placeholder="Say hello…" style="margin:6px 0 14px; padding:10px 12px; width:100%; border-radius:12px; border:1px solid rgba(124,156,255,.25); background:#0f1422; color:var(--text)"></textarea>
+          <button class="btn" type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="resume" class="container">
+      <div class="section-title">Résumé</div>
+      <div class="card panel">
+        <p class="muted">You can attach a PDF and change the link below to point to your hosted resume (e.g., Google Drive or GitHub). For now this button just scrolls here.</p>
+        <!-- Replace the href with your hosted PDF link -->
+        <a class="btn" href="file:///C:/Users/enggandarch/Downloads/purugula_sai_srija_one_page_portfolio_html_css_js.html#" onclick="alert(&#39;Replace this link with your hosted resume URL.&#39;); return false;">Download PDF</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container">
+    <div class="card panel" style="text-align:center">
+      © <span id="year">2025</span> Purugula Sai Srija • Built with ❤️ and vanilla HTML/CSS/JS
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const btn = document.getElementById('menuBtn');
+    const mobile = document.getElementById('mobileNav');
+    btn?.addEventListener('click', () => {
+      const open = mobile.hasAttribute('hidden') ? false : true;
+      if(open){
+        mobile.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded','false');
+      } else {
+        mobile.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body></html>
